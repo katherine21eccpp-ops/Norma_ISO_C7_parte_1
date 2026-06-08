@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ISO 9001:2015 - Capítulo 7 (Parte 1) - Escuela de Conducción v7</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f1f5f9;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            margin: 0;
+            padding: 20px 0;
+        }
+        
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        .contenedor-pdf {
+            width: 210mm;
+            height: 297mm;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #000000; /* Color principal cambiado a negro */
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            margin: 0 auto; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        @media print {
+            body { padding: 0; background-color: #ffffff; }
+            .contenedor-pdf { margin: 0; border: none; box-shadow: none; }
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #58111A 0%, #722F37 100%); 
+            padding: 18px 30px; 
+            text-align: center; 
+            color: #ffffff; 
+            position: relative;
+        }
+
+        .badge-left {
+            position: absolute; 
+            top: 12px; 
+            left: 25px; 
+            font-size: 11px; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            color: #f3e8ff; 
+            opacity: 0.9; 
+            font-weight: 700;
+        }
+
+        .badge-right {
+            position: absolute; 
+            top: 12px; 
+            right: 25px; 
+            font-size: 11px; 
+            background-color: rgba(212, 175, 55, 0.25); 
+            color: #D4AF37; 
+            padding: 3px 12px; 
+            border-radius: 10px; 
+            border: 1px solid #D4AF37; 
+            font-weight: 700;
+        }
+
+        .decorative-bar {
+            background: linear-gradient(90deg, #58111A, #D4AF37, #722F37, #58111A); 
+            height: 5px; 
+            width: 100%;
+        }
+
+        .intro-section {
+            padding: 14px 30px; 
+            text-align: center; 
+            background-color: #f9fafb; 
+            border-bottom: 1.5px dashed #cbd5e1;
+        }
+
+        .main-content {
+            padding: 20px 30px 0px 30px; 
+            flex-grow: 1;
+        }
+
+        .requirement-box {
+            margin-bottom: 16px; 
+            background: #ffffff; 
+            padding: 12px 18px; 
+            border-radius: 10px; 
+            border-top: 1px solid #cbd5e1; 
+            border-right: 1px solid #cbd5e1; 
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .box-vinous { border-left: 6px solid #58111A; }
+        .box-gold { border-left: 6px solid #D4AF37; }
+        .box-rose { border-left: 6px solid #722F37; }
+        .box-slate { border-left: 6px solid #4b5563; }
+
+        .requirement-title-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .requirement-title {
+            margin: 0; 
+            font-size: 15px; 
+            font-weight: 700;
+        }
+
+        .icon-container {
+            font-size: 16px;
+            margin-right: 8px;
+        }
+
+        .paragraph-text {
+            margin: 0; 
+            font-size: 13.5px; 
+            color: #000000; /* Cambiado a negro */
+            line-height: 1.5; 
+            text-align: justify;
+        }
+
+        .grid-three-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .grid-cell {
+            background-color: #fafafa; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            border: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #000000; /* Cambiado a negro */
+            line-height: 1.4;
+        }
+
+        .flex-three-blocks {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .block-cell {
+            background-color: #f9fafb; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            border: 1px solid #e5e7eb;
+        }
+
+        .block-title {
+            font-weight: 700; 
+            font-size: 11px; 
+            display: block; 
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .block-desc {
+            font-size: 11.5px; 
+            color: #000000; /* Cambiado a negro */
+            line-height: 1.4; 
+            display: block;
+            text-align: justify;
+        }
+
+        .strategic-evaluation-box {
+            background-color: #f8fafc; 
+            padding: 14px 18px; 
+            border-radius: 10px; 
+            border: 1.5px dashed #cbd5e1;
+            margin-top: 18px; 
+        }
+
+        .evaluation-title {
+            font-weight: 700; 
+            color: #58111A; 
+            font-size: 13px; 
+            margin-bottom: 6px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            text-align: center; 
+            border-bottom: 1px solid #e5e7eb; 
+            padding-bottom: 6px;
+        }
+
+        .evaluation-intro {
+            margin: 0 0 10px 0; 
+            font-size: 12px; 
+            color: #000000; /* Cambiado a negro */
+            text-align: center; 
+            font-style: italic;
+        }
+
+        .grid-two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .eval-cell {
+            background-color: #ffffff; 
+            padding: 10px 12px; 
+            border-radius: 6px; 
+            border: 1px solid #cbd5e1;
+        }
+
+        .eval-cell-title {
+            font-weight: 700; 
+            font-size: 12px; 
+            display: block; 
+            margin-bottom: 4px;
+        }
+
+        .eval-cell-desc {
+            margin: 0; 
+            font-size: 11.5px; 
+            color: #000000; /* Cambiado a negro */
+            line-height: 1.4;
+            text-align: justify;
+        }
+
+        .footer-section {
+            background-color: #f3f4f6; 
+            padding: 16px 20px 18px 20px; 
+            text-align: center; 
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .footer-text-main {
+            font-size: 13px; 
+            color: #000000; /* Cambiado a negro */
+            font-weight: 500; 
+            display: block; 
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .footer-text-sub {
+            font-size: 11px; 
+            color: #000000; /* Cambiado a negro */
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            font-weight: 600; 
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor-pdf">
+    
+    <div>
+        <!-- Encabezado Digital -->
+        <div class="header-section">
+            <div class="badge-left">🏛️ SGC • Sindicato</div>
+            <div class="badge-right">2026</div>
+
+            <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; color: #f3e8ff; margin-bottom: 3px;">Escuela de Conducción Profesional</div>
+            <h1 style="margin: 0; font-size: 25px; font-weight: 800; letter-spacing: 0.5px;">ISO 9001:2015</h1>
+            
+            <div style="display: inline-block; background-color: #D4AF37; color: #58111A; font-weight: 700; padding: 4px 16px; border-radius: 20px; margin-top: 5px; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);">
+                Capítulo 7: Apoyo (Parte 1 - Recursos Base) 🛠️
+            </div>
+        </div>
+
+        <div class="decorative-bar"></div>
+
+        <!-- Introducción -->
+        <div class="intro-section">
+            <p style="margin: 0; font-size: 13.5px; color: #000000; font-style: italic;">
+                "La institución gestiona los recursos necesarios para el diseño, ejecución y mejora de los cursos de formación para licencias Tipo C, D y E."
+            </p>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="main-content">
+
+            <!-- 7.1.1 Generalidades -->
+            <div class="requirement-box box-vinous">
+                <div class="requirement-title-container">
+                    <span class="icon-container">⚙️</span>
+                    <h3 class="requirement-title" style="color: #58111A;">7.1.1 Generalidades</h3>
+                </div>
+                <p class="paragraph-text">
+                    La escuela debe evaluar las capacidades y limitations de sus recursos internos antes de lanzar nuevas promociones. Asimismo, determina qué apoyo requiere de proveedores externos para garantizar la continuidad del SGC.
+                </p>
+            </div>
+
+            <!-- 7.1.2 Personas -->
+            <div class="requirement-box box-gold">
+                <div class="requirement-title-container">
+                    <span class="icon-container">👥</span>
+                    <h3 class="requirement-title" style="color: #856404;">7.1.2 Personas</h3>
+                </div>
+                <p class="paragraph-text">
+                    Se debe asegurar el personal calificado para la operación eficaz del SGC. Esto incluye a la Alta Dirección, personal administrativo, docentes teóricos e instructores prácticos de conducción.
+                </p>
+            </div>
+
+            <!-- 7.1.3 Infraestructura -->
+            <div class="requirement-box box-rose">
+                <div class="requirement-title-container">
+                    <span class="icon-container">🏢</span>
+                    <h3 class="requirement-title" style="color: #722F37;">7.1.3 Infraestructura</h3>
+                </div>
+                <p class="paragraph-text">
+                    La institución proporciona y mantiene la infraestructura requerida para el aprendizaje reglamentario de las licencias profesionales, la cual comprende:
+                </p>
+                
+                <div class="grid-three-cols">
+                    <div class="grid-cell">
+                        <strong>🧱 Entornos Teóricos:</strong> Aula virtual institucional equipada para el desarrollo y seguimiento de asignaturas de forma remota.
+                    </div>
+                    <div class="grid-cell">
+                        <strong>💻 Simuladores e Informática:</strong> Equipos interactivos, plataformas web, laboratorios psicosensométricos y servidores.
+                    </div>
+                    <div class="grid-cell">
+                        <strong>🚌 Flota y Rutas Viales:</strong> Vehículos (Tipo C), autobuses (Tipo D) y camiones (Tipo E) para prácticas en condiciones reales.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.1.4 Ambiente para la operación de los procesos -->
+            <div class="requirement-box box-slate">
+                <div class="requirement-title-container">
+                    <span class="icon-container">🌱</span>
+                    <h3 class="requirement-title" style="color: #374151;">7.1.4 Ambiente para la operación de los procesos</h3>
+                </div>
+                <p class="paragraph-text">
+                    Se gestiona un entorno idóneo que integre factores humanos y físicos para mitigar riesgos viales y maximizar la concentración académica:
+                </p>
+                
+                <div class="flex-three-blocks">
+                    <div class="block-cell">
+                        <span class="block-title" style="color: #58111A;">SOCIALES</span>
+                        <span class="block-desc">Respeto mutuo entre personal y alumnos. Enfoque de equidad y cero discriminación.</span>
+                    </div>
+                    <div class="block-cell">
+                        <span class="block-title" style="color: #856404;">PSICOLÓGICOS</span>
+                        <span class="block-desc">Manejo del estrés del postulante mediante un aula amena y acompañamiento guiado en ruta.</span>
+                    </div>
+                    <div class="block-cell">
+                        <span class="block-title" style="color: #374151;">FÍSICOS</span>
+                        <span class="block-desc">Ergonomía e higiene en cabinas vehiculares; control y supervisión de las unidades en las vías.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 📋 EVALUACIÓN ESTRATÉGICA DE RECURSOS BASE -->
+            <div class="strategic-evaluation-box">
+                <div class="evaluation-title">📋 Control Institucional de Recursos para Capacitación</div>
+                <p class="evaluation-intro">Para dar cumplimiento formal al bloque de recursos base, la planificación responde:</p>
+                
+                <div class="grid-two-cols">
+                    <div class="eval-cell">
+                        <span class="eval-cell-title" style="color: #58111A;">¿Qué se evalúa internamente?</span>
+                        <p class="eval-cell-desc">La vigencia de permisos de la flota, el estado del aula virtual, la pertinencia de las rutas viales urbanas y los horarios del personal.</p>
+                    </div>
+                    <div class="eval-cell">
+                        <span class="eval-cell-title" style="color: #856404;">¿Qué se delega externamente?</span>
+                        <p class="eval-cell-desc">El soporte técnico del servidor web, el mantenimiento de simuladores de conducción y las revisiones mecánicas legales.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="footer-section">
+        <span class="footer-text-main">
+            💡 <span style="color: #58111A; font-weight: 700;">El soporte de la excelencia:</span> Sin una base sólida de recursos humanos y físicos, la estrategia carece de viabilidad operativa.
+        </span>
+        <span class="footer-text-sub" style="color: #000000;">Compromiso Institucional • SGC ISO 9001</span>
+    </div>
+
+</div>
+
+</body>
+</html>
